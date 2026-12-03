@@ -36,9 +36,9 @@
 [ext_resource type="PackedScene" uid="uid://vy8boieivyjw" path="res://custom_nodes/return/return_machine.tscn" id="33_shqr1"]
 [ext_resource type="PackedScene" uid="uid://bx2cvc4w0jtlb" path="res://scenes/Epochs/ww2/enemy.tscn" id="34_vmuci"]
 [ext_resource type="PackedScene" uid="uid://yj0064l6d1f8" path="res://custom_nodes/boxes/test_dummy.tscn" id="36_b6iha"]
-[ext_resource type="Resource" uid="uid://b4g11uknc0xpp" path="res://dialogues/dummys/dummy1.dialogue" id="37_moguq"]
-[ext_resource type="Resource" uid="uid://c42frr4u01g52" path="res://dialogues/dummys/dummy2.dialogue" id="38_q2wuq"]
-[ext_resource type="Resource" uid="uid://cigy8wtwynkc0" path="res://dialogues/dummys/dummy3.dialogue" id="39_wrpbf"]
+[ext_resource type="Resource" uid="uid://dh37ar2w2bumb" path="res://dialogues/dummys/dummy1.dialogue" id="37_moguq"]
+[ext_resource type="Resource" uid="uid://cokhdl2bsf7mw" path="res://dialogues/dummys/dummy2.dialogue" id="38_q2wuq"]
+[ext_resource type="Resource" uid="uid://c3riia6lxuatc" path="res://dialogues/dummys/dummy3.dialogue" id="39_wrpbf"]
 [ext_resource type="Resource" uid="uid://b2m8c48atmjxb" path="res://inventory/items/rüstungs/hat_green_2.tres" id="40_ieaqy"]
 [ext_resource type="Resource" uid="uid://skd0amaxrfhg" path="res://inventory/items/rüstungs/hat_green_4.tres" id="41_d3at7"]
 [ext_resource type="Resource" uid="uid://btyhu8fv0v2xa" path="res://inventory/items/rüstungs/top_orange.tres" id="42_71vde"]
@@ -720,8 +720,8 @@ scale = Vector2(2, 2)
 texture = ExtResource("2_qci4w")
 
 [node name="Wolken3" type="Sprite2D" parent="Spritesheets" unique_id=544345333]
-position = Vector2(-1996, -347)
-rotation = -3.1415925
+position = Vector2(-1825, -323)
+rotation = -6.2831855
 scale = Vector2(2, 2)
 texture = ExtResource("2_qci4w")
 
