@@ -10,15 +10,15 @@
 [ext_resource type="Texture2D" uid="uid://beqquyuojemj0" path="res://assets/ui/phone/new_icon/App_4.png" id="8_nxg1n"]
 [ext_resource type="Texture2D" uid="uid://cpbbbe5oooy5" path="res://assets/ui/phone/phoneversions/großanzeigen.png" id="10_dptkc"]
 [ext_resource type="Texture2D" uid="uid://cy2o3jc27og3s" path="res://assets/ui/phone/new_icon/App_5.png" id="10_j0vn6"]
-[ext_resource type="Texture2D" uid="uid://bmx2rj4lq70c6" path="res://assets/ui/phone/phoneversions/flapbird.png" id="11_3swiv"]
+[ext_resource type="Texture2D" uid="uid://t8bfgwqnmkhr" path="res://assets/ui/phone/phoneversions/flapbird.png" id="11_3swiv"]
 [ext_resource type="Texture2D" uid="uid://duq8d8cjhn6jf" path="res://assets/ui/phone/new_icon/App_0.png" id="11_11xny"]
 [ext_resource type="Texture2D" uid="uid://c4so5gb0uf67a" path="res://assets/ui/phone/new_icon/App_2.png" id="11_nrnet"]
 [ext_resource type="Texture2D" uid="uid://b7g4giq1e0cn5" path="res://assets/ui/phone/phoneversions/tor.png" id="12_5rf7t"]
 [ext_resource type="Texture2D" uid="uid://bcalgicgoj616" path="res://assets/ui/phone/new_icon/App_3.png" id="12_a0hcx"]
 [ext_resource type="Texture2D" uid="uid://d1qp1uasg4x5n" path="res://assets/ui/phone/phoneversions/museum.png" id="13_lsvv5"]
-[ext_resource type="Texture2D" uid="uid://blqvatmh85acu" path="res://assets/ui/phone/flapbird/cubebird.png" id="14_lsvv5"]
+[ext_resource type="Texture2D" uid="uid://cbc66qye551fi" path="res://assets/ui/phone/flapbird/cubebird.png" id="14_lsvv5"]
 [ext_resource type="Script" uid="uid://bwfsc7x04l44j" path="res://scenes/Phone/flapbird.gd" id="14_pft75"]
-[ext_resource type="Texture2D" uid="uid://p835bqrw2ep5" path="res://assets/ui/phone/phoneversions/revospar.png" id="14_v3rhe"]
+[ext_resource type="Texture2D" uid="uid://ck16c7bksi0q4" path="res://assets/ui/phone/phoneversions/revospar.png" id="14_v3rhe"]
 [ext_resource type="Texture2D" uid="uid://bqwjcc8ks62pb" path="res://assets/ui/phone/phoneversions/messages.png" id="15_pft75"]
 [ext_resource type="FontFile" uid="uid://bafj0agrswp3j" path="res://assets/fonts/Pixuf.ttf" id="16_26ifj"]
 [ext_resource type="Texture2D" uid="uid://0ftnyj4hx7yo" path="res://assets/ui/phone/phoneversions/settings.png" id="16_isa1o"]
@@ -36,6 +36,12 @@ texture = ExtResource("17_k6u4c")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cacfq"]
 texture = ExtResource("18_j73o0")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_350wh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nxg1n"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e1uvk"]
 
 [node name="PhoneUI" type="CanvasLayer" unique_id=661383744]
 script = ExtResource("1_5rf7t")
@@ -275,12 +281,14 @@ expand_mode = 2
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("16_26ifj")
 
 [node name="Count" type="Label" parent="Flapbird/App" unique_id=1698572030]
 layout_mode = 0
 offset_right = 156.0
 offset_bottom = 68.0
-theme_override_font_sizes/font_size = 50
+theme_override_fonts/font = ExtResource("16_26ifj")
+theme_override_font_sizes/font_size = 48
 
 [node name="Name" type="Label" parent="Flapbird" unique_id=880112395]
 layout_mode = 0
@@ -289,7 +297,7 @@ anchor_top = 0.09541985
 anchor_right = 0.7794117
 anchor_bottom = 0.18702291
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 70
+theme_override_font_sizes/font_size = 72
 text = "Flapbird"
 metadata/_edit_use_anchors_ = true
 
@@ -322,7 +330,7 @@ metadata/_edit_use_anchors_ = true
 [node name="Label" type="Label" parent="Classifieds/VBoxContainer" unique_id=993775881]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 35
+theme_override_font_sizes/font_size = 32
 text = "WW2 Unlock           15TS"
 
 [node name="Button" type="Button" parent="Classifieds/VBoxContainer/Label" unique_id=1155004095]
@@ -340,7 +348,7 @@ flat = true
 [node name="Label2" type="Label" parent="Classifieds/VBoxContainer" unique_id=2018676573]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 35
+theme_override_font_sizes/font_size = 32
 text = "Middleage Unlock 40TS"
 
 [node name="Button" type="Button" parent="Classifieds/VBoxContainer/Label2" unique_id=73738716]
@@ -358,7 +366,7 @@ flat = true
 [node name="Label3" type="Label" parent="Classifieds/VBoxContainer" unique_id=1479849202]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 35
+theme_override_font_sizes/font_size = 32
 text = "Extend Leveltime 250$"
 
 [node name="Button" type="Button" parent="Classifieds/VBoxContainer/Label3" unique_id=696019784]
@@ -376,7 +384,7 @@ flat = true
 [node name="Label4" type="Label" parent="Classifieds/VBoxContainer" unique_id=439696550]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 35
+theme_override_font_sizes/font_size = 32
 text = "Extend Leveltime 250$"
 
 [node name="Button" type="Button" parent="Classifieds/VBoxContainer/Label4" unique_id=1761536252]
@@ -394,7 +402,7 @@ flat = true
 [node name="Label5" type="Label" parent="Classifieds/VBoxContainer" unique_id=1206361604]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 35
+theme_override_font_sizes/font_size = 32
 text = "Museum app          100$"
 
 [node name="Button" type="Button" parent="Classifieds/VBoxContainer/Label5" unique_id=1093662990]
@@ -412,7 +420,7 @@ flat = true
 [node name="Label6" type="Label" parent="Classifieds/VBoxContainer" unique_id=848545475]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 35
+theme_override_font_sizes/font_size = 32
 text = "Darknet  app          500$"
 
 [node name="Button" type="Button" parent="Classifieds/VBoxContainer/Label6" unique_id=282727784]
@@ -430,7 +438,7 @@ flat = true
 [node name="Label7" type="Label" parent="Classifieds/VBoxContainer" unique_id=1431744656]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 35
+theme_override_font_sizes/font_size = 32
 text = "Flapbird app        250$"
 
 [node name="Button" type="Button" parent="Classifieds/VBoxContainer/Label7" unique_id=1949852387]
@@ -448,7 +456,7 @@ flat = true
 [node name="Label8" type="Label" parent="Classifieds/VBoxContainer" unique_id=103372381]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 35
+theme_override_font_sizes/font_size = 32
 text = "Japan Unlock          25TS"
 
 [node name="Button" type="Button" parent="Classifieds/VBoxContainer/Label8" unique_id=885941893]
@@ -467,7 +475,7 @@ flat = true
 visible = false
 layout_mode = 2
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 35
+theme_override_font_sizes/font_size = 32
 text = "Update price =  10000EUR"
 
 [node name="Button" type="Button" parent="Classifieds/VBoxContainer/Label9" unique_id=68033109]
@@ -486,7 +494,7 @@ flat = true
 visible = false
 layout_mode = 2
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 35
+theme_override_font_sizes/font_size = 32
 text = "Update price =  10000EUR"
 
 [node name="Button" type="Button" parent="Classifieds/VBoxContainer/Label10" unique_id=104726846]
@@ -509,7 +517,7 @@ anchor_top = 0.10019085
 anchor_right = 0.79718125
 anchor_bottom = 0.1917939
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 65
+theme_override_font_sizes/font_size = 64
 text = "Classifieds"
 metadata/_edit_use_anchors_ = true
 
@@ -539,8 +547,8 @@ anchor_right = 0.79718125
 anchor_bottom = 0.1917939
 theme_override_colors/font_color = Color(0.663, 0.439, 1, 1)
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 65
-text = "Tor (Darknet)"
+theme_override_font_sizes/font_size = 64
+text = "Darknet"
 metadata/_edit_use_anchors_ = true
 
 [node name="Museum" type="TextureRect" parent="." unique_id=898865952]
@@ -583,7 +591,7 @@ anchor_bottom = 0.7320004
 theme_override_colors/font_color = Color(0.11119685, 0.11119684, 0.11119684, 1)
 theme_override_fonts/font = ExtResource("16_26ifj")
 theme_override_font_sizes/font_size = 16
-text = "Your Daily Income:"
+text = "Your daily income:"
 metadata/_edit_use_anchors_ = true
 
 [node name="money" type="Label" parent="Museum/Gui/Dailymoney" unique_id=496552876]
@@ -687,7 +695,7 @@ anchor_top = 0.10019085
 anchor_right = 0.79718125
 anchor_bottom = 0.1917939
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 65
+theme_override_font_sizes/font_size = 64
 text = "Museum"
 metadata/_edit_use_anchors_ = true
 
@@ -795,7 +803,7 @@ offset_top = -36.00002
 offset_right = 109.79999
 offset_bottom = -28.000015
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 32
 text = "1000000"
 
 [node name="timeshards" type="Control" parent="Revospar/gui/HBoxContainer" unique_id=1513164687]
@@ -820,7 +828,7 @@ offset_top = -39.199997
 offset_right = 96.2
 offset_bottom = -31.199997
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 32
 text = "10000"
 
 [node name="bitcoin" type="Control" parent="Revospar/gui/HBoxContainer" unique_id=565834453]
@@ -845,7 +853,7 @@ offset_top = -35.999996
 offset_right = 100.6
 offset_bottom = -28.0
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 32
 text = "10000"
 
 [node name="MainMessage" type="Label" parent="Revospar/gui" unique_id=49690843]
@@ -857,8 +865,8 @@ anchor_right = 0.6471698
 anchor_bottom = 0.062283725
 theme_override_colors/font_color = Color(0.008202022, 0.008202025, 0.008202025, 1)
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 30
-text = "Your Account"
+theme_override_font_sizes/font_size = 32
+text = "Your account"
 metadata/_edit_use_anchors_ = true
 
 [node name="Recentransactiona" type="Label" parent="Revospar/gui" unique_id=2075318405]
@@ -870,7 +878,7 @@ anchor_right = 0.73113245
 anchor_bottom = 0.52941173
 theme_override_colors/font_color = Color(0.008202022, 0.008202025, 0.008202025, 1)
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 32
 text = "Transactions"
 metadata/_edit_use_anchors_ = true
 
@@ -883,7 +891,7 @@ anchor_right = 0.79718125
 anchor_bottom = 0.1917939
 theme_override_fonts/font = ExtResource("16_26ifj")
 theme_override_font_sizes/font_size = 65
-text = "Revospar"
+text = "Revosave"
 metadata/_edit_use_anchors_ = true
 
 [node name="Messages" type="TextureRect" parent="." unique_id=2076542719]
@@ -911,7 +919,7 @@ anchor_top = 0.10019085
 anchor_right = 0.79718125
 anchor_bottom = 0.1917939
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 65
+theme_override_font_sizes/font_size = 64
 text = "Messages"
 metadata/_edit_use_anchors_ = true
 
@@ -992,7 +1000,7 @@ anchor_top = 0.10019085
 anchor_right = 0.79718125
 anchor_bottom = 0.1917939
 theme_override_fonts/font = ExtResource("16_26ifj")
-theme_override_font_sizes/font_size = 65
+theme_override_font_sizes/font_size = 64
 text = "Settings"
 metadata/_edit_use_anchors_ = true
 
@@ -1043,10 +1051,14 @@ anchor_top = 0.8037037
 anchor_right = 0.49114582
 anchor_bottom = 0.86572653
 offset_left = -1.0
-offset_top = 23.0
+offset_top = -1.0
 offset_right = -1.0
-offset_bottom = 23.0
-text = "Press"
+offset_bottom = -1.0
+theme_override_fonts/font = ExtResource("16_26ifj")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_350wh")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_nxg1n")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_e1uvk")
+text = "PRESS"
 metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="PhoneFrame/HomeScreen/VBoxContainer/FirstRow/Grossanzeigen/Button" to="PhoneFrame" method="großanzeigen"]

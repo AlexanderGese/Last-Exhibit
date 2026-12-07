@@ -42,7 +42,7 @@ const TUTORIALS := {
 	{
 		"title": "Museum",
 		"body":
-		"This shows how your museum is doing: visitors per day, your reputation, the ticket price, and the money you make each day."
+		"This shows how your museum is doing: visitors per day, your reputation, the ticket price, and your daily income."
 	},
 	"flapbird":
 	{
@@ -77,7 +77,7 @@ const TUTORIALS := {
 	{
 		"title": "Collect Your Upgrade",
 		"body":
-		"Nice buy! Your upgrade arrives as a package at the loading elevator in the basement. Walk to it and press interact (E) to collect it and activate the unlock."
+		"Nice buy! Your upgrade arrives as a package at the back door at floor 0. Walk to it and press interact (E) to collect it and activate the unlock."
 	},
 }
 

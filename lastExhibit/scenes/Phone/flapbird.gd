@@ -84,7 +84,7 @@ func _die() -> void:
 	score_label.visible = false
 	pipe_spawn_timer.stop()
 	game_over_label.text = (
-		"Game Over!\nScore: %d\n[Leertaste] , for each 10 points you get 1 coin" % score
+		"Game Over!\nScore: %d\n[space] , score 10 points to get 1 coin" % score
 	)
 	SaveManager.player.money += score / 10
 	game_over_label.visible = true
