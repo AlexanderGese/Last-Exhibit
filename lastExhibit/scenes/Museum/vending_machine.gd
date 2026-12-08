@@ -5,6 +5,7 @@ const HOLD_THRESHOLD := 0.5
 var hold_start := 0.0
 var is_holding := false
 var hold_completed := false
+var player_in_range := false
 var current := 0
 
 const COLA = preload("res://inventory/items/beverage/cola.tres")
@@ -24,6 +25,9 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	if not player_in_range:
+		return
+
 	if Input.is_action_just_pressed("interact"):
 		hold_start = Time.get_ticks_msec() / 1000.0
 		is_holding = true
@@ -52,6 +56,8 @@ func _scrollen() -> void:
 
 
 func _kaufen() -> void:
+	if current == 0:
+		return
 	var ok = SaveManager.buy(price[current - 1], item_names[current - 1], "coins")
 	if ok:
 		SaveManager.add_item(items[current - 1], 1)
@@ -59,9 +65,12 @@ func _kaufen() -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
+		player_in_range = true
 		$VendingMachinePrompt.visible = true
 
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
+		player_in_range = false
+		is_holding = false
 		$VendingMachinePrompt.visible = false

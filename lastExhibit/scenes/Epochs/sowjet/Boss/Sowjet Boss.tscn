@@ -123,7 +123,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_76axt")
 }],
-"loop": false,
+"loop": 0,
 "name": &"dead",
 "speed": 5.0
 }, {
@@ -131,7 +131,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qbd1c")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }, {
@@ -148,7 +148,7 @@ animations = [{
 "duration": 0.2,
 "texture": SubResource("AtlasTexture_3mopr")
 }],
-"loop": false,
+"loop": 0,
 "name": &"shot",
 "speed": 5.0
 }, {
@@ -159,7 +159,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_l3n04")
 }],
-"loop": false,
+"loop": 0,
 "name": &"throw",
 "speed": 5.0
 }, {
@@ -197,7 +197,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_eprry")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk",
 "speed": 5.0
 }]
@@ -206,7 +206,7 @@ animations = [{
 size = Vector2(41, 64)
 
 [node name="Sovjet_Boss" type="CharacterBody2D" unique_id=1713070893]
-collision_layer = 256
+collision_layer = 511
 collision_mask = 256
 script = ExtResource("1_o84lr")
 flasche_scene = ExtResource("2_o84lr")
@@ -214,12 +214,12 @@ bullet_scene = ExtResource("3_j884p")
 granate_scene = ExtResource("4_j884p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=573528024]
-position = Vector2(0, 2)
+position = Vector2(0, -30)
 shape = SubResource("RectangleShape2D_xnu86")
 one_way_collision = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=956624141]
-position = Vector2(15, -28)
+position = Vector2(0, -64)
 sprite_frames = SubResource("SpriteFrames_fkpll")
 animation = &"walk"
 autoplay = "idle"
@@ -230,5 +230,5 @@ collision_mask = 8
 script = ExtResource("7_uacj4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=689007925]
-position = Vector2(1.5, 2)
+position = Vector2(0, -32)
 shape = SubResource("RectangleShape2D_bn2c0")

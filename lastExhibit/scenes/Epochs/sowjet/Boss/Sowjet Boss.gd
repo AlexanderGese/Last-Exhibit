@@ -19,6 +19,10 @@ extends CharacterBody2D
 
 const ORIGINAL_MODULATE := Color.WHITE
 const FLASH_COLOR := Color(2.5, 0.3, 0.3, 1)
+const ARENA_MIN_X := -690.0
+const ARENA_MAX_X := 245.0
+const FLOOR_Y := 768.0
+const GRAVITY := 980.0
 
 var attack_timer: float = 0.0
 var player: CharacterBody2D
@@ -49,11 +53,18 @@ func _ready() -> void:
 
 	hurtbox.hurt.connect(_on_hurt)
 	sprite.play("idle")
+	print(global_position, " on_floor: ", is_on_floor())
 
 
 func _physics_process(delta: float) -> void:
 	if player == null or is_dead:
 		return
+
+	if global_position.y < FLOOR_Y or velocity.y < 0.0:
+		velocity.y += GRAVITY * delta
+	else:
+		velocity.y = 0.0
+		global_position.y = FLOOR_Y
 
 	attack_timer -= delta
 
@@ -65,9 +76,17 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, 20.0)
 		var dist = distx()
 		var dir = sign(player.global_position.x - global_position.x)
+		if dir == 0:
+			dir = 1.0
 
-		var too_close = distx() < 100.0
-		if too_close and state != State.SPRINT:
+		if dist < 100.0:
+			var ausweich_ziel = clamp(global_position.x - dir * 300.0, ARENA_MIN_X, ARENA_MAX_X)
+			if abs(global_position.x - ausweich_ziel) < 80.0:
+				sprint_ziel_x = clamp(player.global_position.x + dir * 350.0, ARENA_MIN_X, ARENA_MAX_X)
+				is_cornered = true
+			else:
+				sprint_ziel_x = ausweich_ziel
+				is_cornered = false
 			state = State.SPRINT
 		elif dist > 350.0:
 			velocity.x = dir * move_speed
@@ -76,33 +95,40 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity.x = 0.0
 
-		velocity.x = 0.0 if global_position.x <= -690.0 and velocity.x < 0.0 else velocity.x
-		velocity.x = 0.0 if global_position.x >= 245.0 and velocity.x > 0.0 else velocity.x
+		velocity.x = 0.0 if global_position.x <= ARENA_MIN_X and velocity.x < 0.0 else velocity.x
+		velocity.x = 0.0 if global_position.x >= ARENA_MAX_X and velocity.x > 0.0 else velocity.x
 
-	if state == State.SPRINT:
+	elif state == State.SPRINT:
 		var richtung_ziel = sign(sprint_ziel_x - global_position.x)
 		velocity.x = richtung_ziel * sprint_speed
-		if abs(global_position.x - sprint_ziel_x) < 10.0:
+		if abs(global_position.x - sprint_ziel_x) < 15.0:
+			velocity.x = 0.0
+			is_cornered = false
 			state = State.WALK
 
-	if state == State.SPRINT2:
+	elif state == State.SPRINT2:
 		var richtung_ziel = sign(sprint_ziel_x - global_position.x)
 		velocity.x = richtung_ziel * sprint_speed
 
-		if current_atem == null:
+		if current_atem == null and atem_scene != null:
 			current_atem = atem_scene.instantiate()
 			add_child(current_atem)
 			current_atem.position = Vector2(8.0 if facing_right else -8.0, -25)
 			current_atem.start(facing_right)
 
-		if abs(global_position.x - sprint_ziel_x) < 10.0:
+		if abs(global_position.x - sprint_ziel_x) < 15.0:
 			if is_instance_valid(current_atem):
 				current_atem.ende()
 			current_atem = null
+			velocity.x = 0.0
 			state = State.WALK
 
 	move_and_slide()
-	#regelt die Richtung des Bosses
+
+	if global_position.y >= FLOOR_Y and velocity.y >= 0.0:
+		global_position.y = FLOOR_Y
+		velocity.y = 0.0
+
 	if velocity.x > 5:
 		facing_right = true
 	elif velocity.x < -5:
@@ -114,7 +140,6 @@ func _physics_process(delta: float) -> void:
 	_update_animation()
 
 
-#setzt die animation der sprit richtig
 func _update_animation() -> void:
 	if is_attacking or is_dead:
 		return
@@ -155,12 +180,14 @@ func _play_hurt_flash() -> void:
 	flash_tween.tween_property(sprite, "modulate", ORIGINAL_MODULATE, 0.2)
 
 
-#wenn der boss stirbt, werden alle wichtigen unter-Szenen beendet
 func die() -> void:
+	if is_dead:
+		return
 	is_dead = true
 	SaveManager.collect_shard("boss_sowjet", 10)
 	is_attacking = false
-	hurtbox.queue_free()
+	hurtbox.set_deferred("monitoring", false)
+	hurtbox.set_deferred("monitorable", false)
 	if is_instance_valid(current_atem):
 		current_atem.queue_free()
 
@@ -171,10 +198,14 @@ func die() -> void:
 	velocity = Vector2.ZERO
 	sprite.speed_scale = 1.0
 	sprite.play("dead")
+
+	if sprite.sprite_frames.get_animation_loop("dead"):
+		sprite.sprite_frames.set_animation_loop("dead", false)
+
 	await sprite.animation_finished
 
 	var tween = create_tween()
-	tween.tween_property(sprite, "modulate:a", 0.0, 0.8)
+	tween.tween_property(self, "modulate:a", 0.0, 0.8)
 	tween.tween_callback(queue_free)
 
 

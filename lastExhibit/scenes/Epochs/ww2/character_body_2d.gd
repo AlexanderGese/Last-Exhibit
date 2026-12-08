@@ -164,12 +164,28 @@ func die():
 	is_dead = true
 	is_attacking = false
 
+	collision_layer = 0
+	collision_mask = 1
+
+	if player and player is PhysicsBody2D:
+		add_collision_exception_with(player)
+		player.add_collision_exception_with(self)
+
+	if flash_tween and flash_tween.is_valid():
+		flash_tween.kill()
+	sprite.modulate = ORIGINAL_MODULATE
+
 	if enemy_hurtbox:
 		enemy_hurtbox.set_deferred("monitoring", false)
 		enemy_hurtbox.set_deferred("monitorable", false)
 
 	if attack_zone:
 		attack_zone.set_deferred("monitoring", false)
+
+	var enemy_hitbox = get_node_or_null("Hitbox")
+	if enemy_hitbox:
+		enemy_hitbox.set_deferred("monitoring", false)
+		enemy_hitbox.set_deferred("monitorable", false)
 
 	animated_sprite.play("die")
 
